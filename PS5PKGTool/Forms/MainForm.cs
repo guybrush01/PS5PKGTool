@@ -364,7 +364,9 @@ public partial class MainForm : DarkForm
             string.Equals(candidate.Name, _settings.Theme, StringComparison.OrdinalIgnoreCase)) ?? ThemeManager.BuiltIn.Default;
         ThemeManager.Apply(theme);
 
-        int rowHeight = Math.Max(16, _settings.GridRowHeight);
+        // The saved row height is in design-time pixels; scale it so rows fit the
+        // font on high-DPI displays.
+        int rowHeight = Math.Max(16, (int)Math.Round(_settings.GridRowHeight * DeviceDpi / 96f));
         gridLibrary.RowTemplate.Height = rowHeight;
         gridLibrary.CellBorderStyle = _settings.ShowGridLines
             ? DataGridViewCellBorderStyle.Single
