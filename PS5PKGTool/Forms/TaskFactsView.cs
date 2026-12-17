@@ -22,7 +22,8 @@ internal sealed record TaskFact(string Label, string Value, string? OpenPath = n
 /// </summary>
 internal sealed class TaskFactsView : Control
 {
-    private const int RowHeight = 18;
+    // Fixed 18px rows overlap once the font outgrows them on high-DPI displays.
+    private int RowHeight => Math.Max(18, Font.Height + 4);
     private const int LabelGap = 10;
     private const int ColumnGap = 24;
     private const TextFormatFlags MeasureFlags =
@@ -48,7 +49,7 @@ internal sealed class TaskFactsView : Control
     public event EventHandler<string>? OpenRequested;
 
     /// <summary>The height needed to show <paramref name="rows"/> fact rows.</summary>
-    public static int HeightFor(int rows) => rows * RowHeight;
+    public int HeightFor(int rows) => rows * RowHeight;
 
     public void SetFacts(IReadOnlyList<TaskFact> left, IReadOnlyList<TaskFact> right)
     {
@@ -70,6 +71,7 @@ internal sealed class TaskFactsView : Control
         _underlineFont?.Dispose();
         _underlineFont = null;
         base.OnFontChanged(e);
+        Invalidate();
     }
 
     protected override void Dispose(bool disposing)

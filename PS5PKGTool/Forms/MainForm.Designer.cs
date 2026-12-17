@@ -2307,7 +2307,7 @@ partial class MainForm
         treeFiles.HotTracking = false;
         treeFiles.ImageList = imageListFiles;
         treeFiles.Indent = 19;
-        treeFiles.ItemHeight = 24;
+
         treeFiles.LabelEdit = false;
         treeFiles.Location = new Point(0, 0);
         treeFiles.Name = "treeFiles";
@@ -4471,6 +4471,7 @@ partial class MainForm
         // lblTaskSummary
         // 
         lblTaskSummary.Dock = DockStyle.Fill;
+        lblTaskSummary.AutoSize = true;
         lblTaskSummary.Location = new Point(1299, 0);
         lblTaskSummary.Name = "lblTaskSummary";
         lblTaskSummary.Size = new Size(74, 38);

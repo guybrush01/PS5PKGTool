@@ -103,6 +103,11 @@ public partial class MainForm : DarkForm
         InitializeImageSdkList();
         InitializeImageBuildLists();
         InitializeCenteredImageTabs();
+        // Absolute layout rows are design-time pixels; scale them so font-sized content
+        // is not squeezed on high-DPI displays.
+        DpiLayout.ScaleAbsoluteRows(taskDetailLayout);
+        DpiLayout.ScaleAbsoluteRows(tasksLayout);
+        DpiLayout.ScaleAbsoluteRows(toolsLayout);
         ApplyDefaultCredentials();
         _pendingExternalPath = externalPath;
     }
