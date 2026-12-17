@@ -271,7 +271,6 @@ partial class SettingsForm
         lstFolders.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         lstFolders.DrawMode = DrawMode.OwnerDrawFixed;
         lstFolders.FormattingEnabled = true;
-        lstFolders.ItemHeight = 20;
         lstFolders.Location = new Point(16, 58);
         lstFolders.Name = "lstFolders";
         lstFolders.SelectionMode = SelectionMode.MultiExtended;
@@ -309,7 +308,6 @@ partial class SettingsForm
         lstManualSources.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
         lstManualSources.DrawMode = DrawMode.OwnerDrawFixed;
         lstManualSources.FormattingEnabled = true;
-        lstManualSources.ItemHeight = 20;
         lstManualSources.Location = new Point(420, 58);
         lstManualSources.Name = "lstManualSources";
         lstManualSources.SelectionMode = SelectionMode.MultiExtended;

@@ -1377,6 +1377,7 @@ partial class MainForm
         // 
         // lblFilterCategory
         // 
+        lblFilterCategory.AutoSize = true;
         lblFilterCategory.Location = new Point(10, 47);
         lblFilterCategory.Name = "lblFilterCategory";
         lblFilterCategory.Size = new Size(58, 15);
@@ -1385,7 +1386,6 @@ partial class MainForm
         // 
         // cboFilterCategory
         // 
-        cboFilterCategory.ItemHeight = 18;
         cboFilterCategory.Items.AddRange(new object[] { "Game", "Patch", "DLC", "App", "Unknown" });
         cboFilterCategory.Location = new Point(72, 42);
         cboFilterCategory.Name = "cboFilterCategory";
@@ -1395,6 +1395,7 @@ partial class MainForm
         // 
         // lblFilterRegion
         // 
+        lblFilterRegion.AutoSize = true;
         lblFilterRegion.Location = new Point(224, 47);
         lblFilterRegion.Name = "lblFilterRegion";
         lblFilterRegion.Size = new Size(44, 15);
@@ -1403,7 +1404,6 @@ partial class MainForm
         // 
         // cboFilterRegion
         // 
-        cboFilterRegion.ItemHeight = 18;
         cboFilterRegion.Items.AddRange(new object[] { "Americas", "Europe", "Japan", "Korea", "Asia", "Hong Kong", "Other", "Unknown" });
         cboFilterRegion.Location = new Point(276, 42);
         cboFilterRegion.Name = "cboFilterRegion";
@@ -1413,6 +1413,7 @@ partial class MainForm
         // 
         // lblFilterFormat
         // 
+        lblFilterFormat.AutoSize = true;
         lblFilterFormat.Location = new Point(438, 47);
         lblFilterFormat.Name = "lblFilterFormat";
         lblFilterFormat.Size = new Size(48, 15);
@@ -1421,7 +1422,6 @@ partial class MainForm
         // 
         // cboFilterFormat
         // 
-        cboFilterFormat.ItemHeight = 18;
         cboFilterFormat.Items.AddRange(new object[] { "Dump Files", "PKG", "FFPFSC", "exFAT", "FFPKG" });
         cboFilterFormat.Location = new Point(492, 42);
         cboFilterFormat.Name = "cboFilterFormat";
@@ -1431,6 +1431,7 @@ partial class MainForm
         // 
         // lblFilterGroup
         // 
+        lblFilterGroup.AutoSize = true;
         lblFilterGroup.Location = new Point(664, 47);
         lblFilterGroup.Name = "lblFilterGroup";
         lblFilterGroup.Size = new Size(42, 15);
@@ -1468,6 +1469,7 @@ partial class MainForm
         // 
         // lblFilterPreset
         // 
+        lblFilterPreset.AutoSize = true;
         lblFilterPreset.Location = new Point(560, 14);
         lblFilterPreset.Name = "lblFilterPreset";
         lblFilterPreset.Size = new Size(46, 15);
@@ -4065,6 +4067,7 @@ partial class MainForm
         // lblImageDrm
         // 
         lblImageDrm.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        lblImageDrm.AutoSize = true;
         lblImageDrm.Location = new Point(701, 129);
         lblImageDrm.Name = "lblImageDrm";
         lblImageDrm.Size = new Size(44, 15);
@@ -4084,6 +4087,7 @@ partial class MainForm
         // lblImageBackend
         // 
         lblImageBackend.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        lblImageBackend.AutoSize = true;
         lblImageBackend.Location = new Point(893, 129);
         lblImageBackend.Name = "lblImageBackend";
         lblImageBackend.Size = new Size(56, 15);
@@ -4404,6 +4408,7 @@ partial class MainForm
         // lblTaskGroup
         // 
         lblTaskGroup.Anchor = AnchorStyles.Left;
+        lblTaskGroup.AutoSize = true;
         lblTaskGroup.Location = new Point(633, 11);
         lblTaskGroup.Name = "lblTaskGroup";
         lblTaskGroup.Size = new Size(43, 15);
@@ -4871,6 +4876,7 @@ partial class MainForm
         // 
         // lblLogLevel
         // 
+        lblLogLevel.AutoSize = true;
         lblLogLevel.Location = new Point(8, 10);
         lblLogLevel.Name = "lblLogLevel";
         lblLogLevel.Size = new Size(44, 15);

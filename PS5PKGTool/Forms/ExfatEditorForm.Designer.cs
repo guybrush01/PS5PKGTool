@@ -128,7 +128,6 @@ partial class ExfatEditorForm
         lstChanges.Dock = DockStyle.Fill;
         lstChanges.DrawMode = DrawMode.OwnerDrawFixed;
         lstChanges.FormattingEnabled = true;
-        lstChanges.ItemHeight = 18;
         lstChanges.Name = "lstChanges";
         // 
         // lblTarget

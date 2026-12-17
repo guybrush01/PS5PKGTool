@@ -52,8 +52,12 @@ public partial class AppMessageBox : DarkUI.Forms.DarkForm
 
         using (Graphics graphics = lblMessage.CreateGraphics())
         {
+            // CreateGraphics measures in physical pixels while ClientSize is in logical units, so
+            // the measured height must be divided by the DPI scale or the dialog over-grows on
+            // high-DPI displays.
+            float scale = Math.Max(1f, lblMessage.DeviceDpi / 96f);
             SizeF size = graphics.MeasureString(message, lblMessage.Font, 420);
-            int neededHeight = (int)Math.Ceiling(size.Height) + 90;
+            int neededHeight = (int)Math.Ceiling(size.Height / scale) + 90;
             if (neededHeight < 130) neededHeight = 130;
             if (neededHeight > 520) neededHeight = 520;
             ClientSize = new Size(460, neededHeight);

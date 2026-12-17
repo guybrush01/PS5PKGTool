@@ -83,6 +83,12 @@ internal static class Program
     private static void HandleFatal(string context, Exception? exception)
     {
         Logger.Exception(context, exception ?? new Exception("Unknown error"));
+        string key = ErrorDialogGate.Key(context, exception?.GetType().Name + ": " + (exception?.Message ?? string.Empty));
+        if (!ErrorDialogGate.TryEnter(key))
+        {
+            Logger.Info($"Suppressed repeated error dialog ({context}).");
+            return;
+        }
         try
         {
             DarkMessageBox.ShowError(
@@ -92,6 +98,10 @@ internal static class Program
         catch (Exception)
         {
             // Nothing more we can do while handling a fatal error.
+        }
+        finally
+        {
+            ErrorDialogGate.Release(key);
         }
     }
 }

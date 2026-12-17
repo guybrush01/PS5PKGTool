@@ -1,4 +1,5 @@
 using DarkUI.Forms;
+using PS5PKGTool.Infrastructure;
 
 namespace PS5PKGTool.Forms;
 
@@ -17,8 +18,23 @@ public static class AppDialog
         AppMessageBox.Show(caption, message, AppMessageType.Warning, Map(buttons));
 
     public static DialogResult ShowError(string message, string caption,
-        DarkDialogButton buttons = DarkDialogButton.OK) =>
-        AppMessageBox.Show(caption, message, AppMessageType.Error, Map(buttons));
+        DarkDialogButton buttons = DarkDialogButton.OK)
+    {
+        string key = ErrorDialogGate.Key(caption, message);
+        if (!ErrorDialogGate.TryEnter(key))
+        {
+            Logger.Info($"Suppressed repeated error dialog ({caption}).");
+            return DialogResult.OK;
+        }
+        try
+        {
+            return AppMessageBox.Show(caption, message, AppMessageType.Error, Map(buttons));
+        }
+        finally
+        {
+            ErrorDialogGate.Release(key);
+        }
+    }
 
     public static DialogResult DialogYesNo(string message, string caption,
         DarkDialogButton buttons = DarkDialogButton.YesNoCancel) =>
