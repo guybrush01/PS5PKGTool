@@ -31,10 +31,17 @@ public partial class AppMessageBox : DarkUI.Forms.DarkForm
     {
         InitializeComponent();
 
+        // AutoScaleMode.Dpi leaves the design-time bounds untouched on this dialog, so the
+        // heading and message are scaled by hand; the button rows below derive from ClientSize.
+        float scale = Math.Max(1f, DeviceDpi / 96f);
+        lblTitle.Location = new Point((int)Math.Round(20 * scale), (int)Math.Round(15 * scale));
+        lblTitle.Size = new Size((int)Math.Round(420 * scale), (int)Math.Round(22 * scale));
+        lblMessage.Location = new Point((int)Math.Round(20 * scale), (int)Math.Round(42 * scale));
+
         Text = title;
         lblTitle.Text = title;
         lblMessage.Text = message;
-        lblMessage.MaximumSize = new Size(420, 0);
+        lblMessage.MaximumSize = new Size((int)Math.Round(420 * scale), 0);
 
         Color accent = type switch
         {
@@ -55,13 +62,12 @@ public partial class AppMessageBox : DarkUI.Forms.DarkForm
             // CreateGraphics measures in physical pixels while ClientSize is in logical units, so
             // the measured height must be divided by the DPI scale or the dialog over-grows on
             // high-DPI displays.
-            float scale = Math.Max(1f, lblMessage.DeviceDpi / 96f);
-            SizeF size = graphics.MeasureString(message, lblMessage.Font, 420);
+            SizeF size = graphics.MeasureString(message, lblMessage.Font, (int)Math.Round(420 * scale));
             int neededHeight = (int)Math.Ceiling(size.Height / scale) + 90;
             if (neededHeight < 130) neededHeight = 130;
             if (neededHeight > 520) neededHeight = 520;
-            ClientSize = new Size(460, neededHeight);
-            lblMessage.Size = new Size(420, neededHeight - 85);
+            ClientSize = new Size((int)Math.Round(460 * scale), neededHeight);
+            lblMessage.Size = new Size((int)Math.Round(420 * scale), (int)Math.Round((neededHeight - 85) * scale));
         }
 
         btnCopy.Visible = true;

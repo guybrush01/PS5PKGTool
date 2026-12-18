@@ -96,7 +96,7 @@ partial class AppMessageBox
         // 
         // AppMessageBox
         // 
-        AutoScaleMode = AutoScaleMode.Dpi;
+        AutoScaleMode = AutoScaleMode.None;
         ClientSize = new Size(460, 150);
         Controls.Add(btnCancel);
         Controls.Add(btnNo);
