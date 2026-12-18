@@ -106,7 +106,9 @@ public partial class MainForm : DarkForm
         // Absolute layout rows are design-time pixels; scale them so font-sized content
         // is not squeezed on high-DPI displays.
         DpiLayout.ScaleAbsoluteRows(taskDetailLayout);
+        DpiLayout.ScaleAbsoluteColumns(taskDetailLayout);
         DpiLayout.ScaleAbsoluteRows(tasksLayout);
+        DpiLayout.ScaleAbsoluteColumns(tasksLayout);
         DpiLayout.ScaleAbsoluteRows(toolsLayout);
         ApplyDefaultCredentials();
         _pendingExternalPath = externalPath;
